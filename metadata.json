@@ -1,0 +1,6 @@
+{
+  "name": "Ting Tong",
+  "description": "Short-video social reels app with random video playback, reel uploads, likes, comments, and social login.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

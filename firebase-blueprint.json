@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private owner-scoped profile for a signed-in Ting Tong creator. Does not store email/phone PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public creator display name (1 to 60 characters)."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Creator @handle without spaces (1 to 40 characters)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional short creator bio (up to 160 characters)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional HTTPS avatar image URL (up to 500 characters)."
+        },
+        "followersCount": {
+          "type": "integer",
+          "description": "Total follower count (non-negative integer)."
+        },
+        "followingCount": {
+          "type": "integer",
+          "description": "Total following count (non-negative integer)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "handle", "followersCount", "followingCount", "createdAt", "updatedAt"]
+    },
+    "UserReelMark": {
+      "title": "User Reel Mark",
+      "description": "Tracks reels liked or saved by a user (supports both Firestore and curated random reels).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "reelId": {
+          "type": "string",
+          "description": "Target reel document ID or sample reel ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "reelId", "createdAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Short vertical video metadata created by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Creator Firebase Auth UID."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Denormalized creator display name (1 to 60 chars)."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Denormalized creator handle (1 to 40 chars)."
+        },
+        "authorPhotoUrl": {
+          "type": "string",
+          "description": "Optional denormalized creator avatar URL."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Reel caption text (0 to 300 chars)."
+        },
+        "hashtags": {
+          "type": "array",
+          "description": "Up to 8 short hashtags."
+        },
+        "musicTrack": {
+          "type": "string",
+          "description": "Audio track title shown on the reel (1 to 80 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["trending", "dance", "comedy", "travel", "food", "music", "other"],
+          "description": "Content category."
+        },
+        "videoSource": {
+          "type": "string",
+          "description": "HTTPS stream URL or local app-internal file path for device-picked video."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["remote", "device"],
+          "description": "Whether video plays from an HTTPS URL or device-local app storage."
+        },
+        "thumbnailResKey": {
+          "type": "string",
+          "description": "Optional fallback bundled thumbnail key."
+        },
+        "thumbnailLocalPath": {
+          "type": "string",
+          "description": "Optional app-internal extracted frame thumbnail path."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Duration in seconds (0 to 600)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"],
+          "description": "Feed visibility."
+        },
+        "contentFormat": {
+          "type": "string",
+          "enum": ["short", "video"],
+          "description": "Upload format: short vertical clip or full video."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Non-negative likes counter."
+        },
+        "commentsCount": {
+          "type": "integer",
+          "description": "Non-negative comments counter."
+        },
+        "sharesCount": {
+          "type": "integer",
+          "description": "Non-negative shares counter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "caption",
+        "hashtags",
+        "musicTrack",
+        "category",
+        "videoSource",
+        "sourceType",
+        "durationSec",
+        "visibility",
+        "likesCount",
+        "commentsCount",
+        "sharesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReelComment": {
+      "title": "Reel Comment",
+      "description": "Comment posted by a signed-in user on a public or owned reel.",
+      "type": "object",
+      "properties": {
+        "reelId": {
+          "type": "string",
+          "description": "Parent reel document ID."
+        },
+        "reelVisibility": {
+          "type": "string",
+          "enum": ["public", "private"],
+          "description": "Denormalized visibility of the parent reel for safe list filtering."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Commenter Firebase Auth UID."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Commenter display name (1 to 60 chars)."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Commenter handle (1 to 40 chars)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment body text (1 to 280 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["reelId", "reelVisibility", "authorId", "authorName", "authorHandle", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only creator profile documents."
+    },
+    "/users/{userId}/liked_reels/{reelId}": {
+      "schema": { "$ref": "#/entities/UserReelMark" },
+      "description": "Reels liked by the owner user."
+    },
+    "/users/{userId}/saved_reels/{reelId}": {
+      "schema": { "$ref": "#/entities/UserReelMark" },
+      "description": "Reels saved/bookmarked by the owner user."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "User-uploaded reels; public reels are discoverable by authenticated users, private reels only by their author."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "Comments attached to reels."
+    }
+  }
+}
